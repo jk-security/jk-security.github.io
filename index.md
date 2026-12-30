@@ -1,10 +1,11 @@
 ---
 layout: portfolio-home
-title: "Technical Portfolio: Secure System Engineering"
+title: Security engineering in practice
 introduction: >-
-  Current technical work and deliberate upskilling across secure systems
-  engineering, application security, distributed systems, cloud-native
-  infrastructure, and governed AI-assisted development.
+  I lead application security and vulnerability management teams.
+  In my independent lab, I design security tools, set acceptance criteria
+  and approve releases. Coding agents write most of the software and
+  automated tests.
 primary_action:
   label: Explore Projects
   route: /projects/
