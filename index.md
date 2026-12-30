@@ -32,10 +32,9 @@ technical_decisions:
   - project: LogQ
     title: Keep telemetry off the agent critical path
     summary: >-
-      Agents emit telemetry without waiting for collector acknowledgement or
-      durable persistence, keeping observability off the execution critical path
-      and allowing producers to operate independently. The tradeoff is weaker
-      delivery assurance and the possibility of failure-correlated telemetry loss.
+      Agents send events without waiting for the collector to save them.
+      This avoids storage delays, but a successful send cannot confirm
+      that the event reached disk.
     route: /projects/agentic-development/logq/#key-decisions
 residency:
   active_since: May 2026
