@@ -30,11 +30,7 @@ The Harness has evolved through several iterations as stronger agents and practi
 
 ## LogQ
 
-[LogQ](/projects/agentic-development/logq/) is the observability system for measuring how coding agents actually behave across development runs.
-
-It records structured lifecycle, workflow, validation, intervention, and completion telemetry so that agent behavior can be evaluated from operational evidence rather than only retrospective summaries.
-
-LogQ is a core component of the broader agentic-development work because it provides the evidence needed to determine whether Agent Harness controls are effective, where failures occur, and where agent autonomy can safely increase.
+LogQ records events from coding agents in a local, append-only log. The case study shows what a passing test leaves unexplained.
 
 [Read the LogQ case study](/projects/agentic-development/logq/)
 

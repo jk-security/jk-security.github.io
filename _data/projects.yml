@@ -47,18 +47,15 @@
   featured: false
 
 - id: logq
-  latest_milestone: "The V3.0 local ingestion foundation is implemented with Unix datagrams, append-only JSONL segments, and reconciliation evidence."
+  latest_milestone: "Local collection is active. Final acceptance checks are pending."
   name: LogQ
-  subtitle: Append-Only Observability for AI Coding Agents
+  subtitle: Investigative logging for coding agents
   route: /projects/agentic-development/logq/
-  status: Complete
+  status: Active
   repository_url: ""
   summary: >-
-    LogQ is an observability system for measuring how AI coding agents behave
-    across development runs. It captures lifecycle, workflow, validation, and
-    intervention events as structured operational evidence, using a lightweight
-    append-only event path designed to keep telemetry off the agent execution
-    critical path.
+    A local collector records what coding agents report. I reviewed the
+    logs to see whether I could reconstruct their actions.
   tags:
     - Observability
     - Event streams

@@ -1,40 +1,30 @@
 ---
 layout: page
 title: LogQ
-subtitle: Append-Only Observability for AI Coding Agents
-status: Work in progress
+subtitle: Investigative logging for coding agents
+status: Active
 toc: true
 permalink: /projects/agentic-development/logq/
 description: >-
-  A local append-only event stream for observing and measuring
-  AI coding-agent activity.
+  What a local event log revealed about a coding agent's work and
+  what an investigator still couldn't reconstruct.
 ---
 
-LogQ is the event-ingestion and observability layer for the V3 agentic development operating model.
+I designed LogQ to compare the events coding agents sent with the records a local collector saved. Coding agents wrote most of the code and automated tests.
 
-It converts coding-agent activity into structured, append-only operational evidence that can later be reconciled, parsed, and analyzed across runs.
+## What the logs show
 
-The current implementation is deliberately small: lightweight emitters send events through a local Unix datagram socket to a collector, which validates and persists them as append-only JSONL segments.
+In [one recorded run](#real-agent-lifecycle), the testing agent reported a passing integration test. The coordinating agent marked the run `completed_with_gaps`. The records shown below don't say what was left unresolved.
+
+Across runs, I could see which checks agents reported passing. I couldn't always reconstruct what they did.
+
+**Status.** Local collection is active. Final acceptance checks are pending. Parsing closed segments, replay and analytics are planned.
 
 {% include page-toc.html %}
 
 ## Operational Problem
 
-Coding agents can produce detailed final summaries, but those summaries are retrospective, inconsistent between runs, and difficult to aggregate.
-
-They do not reliably establish:
-
-- which agent instance performed the work;
-- which workflow was selected;
-- which validation commands ran;
-- whether validation succeeded;
-- when Human Lead intervention occurred;
-- whether a run completed, failed, or aborted;
-- whether expected telemetry was actually persisted.
-
-LogQ provides a machine-readable event path alongside the human-readable final report.
-
-The design goal is to make agent behavior observable enough that governance decisions can eventually be based on measured behavior rather than additional reporting requirements.
+Agents send events without waiting for the collector to write to disk. A successful send alone cannot confirm storage.
 
 ## Architecture
 
@@ -109,7 +99,7 @@ validation.exit_code
 result
 ```
 
-This keeps the schema small enough to control while preserving the information needed to reconstruct a run.
+The run ID links related events. A validation result describes one check, while the run outcome describes the work as a whole.
 
 ## Event and Storage Model
 
@@ -190,7 +180,7 @@ This distinction is intentional. LogQ favors low sender overhead and loose coupl
 
 ## Evidence
 
-The current LogQ deployment is installed as a rootless user service and has been collecting telemetry during active agentic-development work.
+In a separate 60-second baseline test (`2e5b2a34`), the collector stored all 6,001 events sent, with no duplicate IDs or sequence gaps. The lab captures below show a [recorded run](#real-agent-lifecycle) and a [malformed event](#invalid-event-resilience).
 
 ### Collector and socket state
 
@@ -198,7 +188,7 @@ The current LogQ deployment is installed as a rootless user service and has been
    src="/assets/images/logq/logq-operational-state.png"
    link="/assets/images/logq/logq-operational-state.png"
    alt="Terminal evidence showing the LogQ service active, Unix socket ready, accumulated closed segments, and the current collector-owned open segment."
-   caption="Operational evidence from the installed LogQ service. The collector is active, the Unix datagram socket is ready, and completed segments have accumulated during normal development activity."
+   caption="The collector is running as a user service. The socket is ready and the collector has closed several log segments."
 %}
 
 This demonstrates the live ingestion boundary: agents can emit to a ready local socket while the collector maintains the active append-only segment.
@@ -209,18 +199,16 @@ This demonstrates the live ingestion boundary: agents can emit to a ready local 
    src="/assets/images/logq/logq-real-run-lifecycle.png"
    link="/assets/images/logq/logq-real-run-lifecycle.png"
    alt="Terminal evidence showing a real LogQ agent run with run_started, validation_finished, and run_completed records."
-   caption="A real recorded run from agentic-development work. The event stream preserves run identity, role, work lane, workflow selection, validation outcome, and terminal run outcome."
+   caption="The same run ID links the manager's start and completion events to the tester's result."
 %}
 
-The run shows three distinct lifecycle observations:
+| Sequence | Event | What the agent reported |
+|---|---|---|
+| 15 | `run_started` | The manager started the run. |
+| 18 | `validation_finished` | The tester reported `passed` for an integration test. |
+| 19 | `run_completed` | The manager reported `completed_with_gaps`. |
 
-```text
-run_started
-validation_finished -> integration_test -> passed
-run_completed -> completed_with_gaps
-```
-
-The records are operational telemetry captured by LogQ rather than a synthetic demonstration generated for the portfolio.
+The extract shows `result` and `run_outcome`. To investigate further, I'd add a reference to the unresolved task in the completion event.
 
 ### Stored JSONL record
 
@@ -252,14 +240,10 @@ Historical collector instances have also left rotation-only open segments. That 
    src="/assets/images/logq/logq-invalid-event-resilience.png"
    link="/assets/images/logq/logq-invalid-event-resilience.png"
    alt="Terminal evidence showing a deliberately malformed JSON datagram sent to LogQ, persisted as an invalid event, followed by confirmation that the collector and Unix socket remained healthy."
-   caption="Failure-path evidence from the installed collector. A malformed Unix datagram is retained as an `invalid_event` with `invalid_json` diagnostic metadata and Base64 preservation metadata. The collector remains active and the socket remains ready afterward."
+   caption="The collector saved the malformed datagram as invalid_event with the error code invalid_json. The service remained active and the socket ready."
 %}
 
-Malformed telemetry is treated as observable evidence rather than silently discarded.
-
-The collector converts invalid JSON into a canonical record containing the receive sequence, timestamp, transport, validation error, and bounded metadata describing the preserved raw payload. Processing then continues for subsequent events.
-
-This keeps one malformed producer message from becoming a failure of the ingestion service.
+The stored record includes the receive time, sequence number and a bounded copy of the payload.
 
 ## Key Decisions
 
@@ -374,13 +358,8 @@ The parser should:
 That work should be informed by real telemetry collected during MockCo development rather than by speculative analytics requirements.
 
 ## My Contribution
-{: .toc-ignore }
 
-I defined the LogQ problem, event architecture, delivery and durability model, event schema constraints, identity model, segment lifecycle, invalid-event behavior, and validation expectations.
-
-I reviewed implementation decisions against those requirements and used the resulting system to explore how observable agent behavior can support a simpler and more evidence-driven governance model.
-
-AI coding agents implemented bounded portions of the emitters, collector, persistence path, tests, and supporting documentation. Architecture, requirements, review, validation strategy, and final acceptance remained Human Lead responsibilities.
+I defined the event schema, storage model and acceptance criteria. I reviewed the logs and retained release authority.
 
 ## Relationship to the Agent Harness
 {: .toc-ignore }
