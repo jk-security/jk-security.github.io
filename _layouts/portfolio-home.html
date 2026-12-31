@@ -25,7 +25,7 @@
           status=page.residency.status
         %}
       {% endif %}
-<section
+      <section
         class="portfolio-projects"
         aria-labelledby="portfolio-projects-title"
       >
@@ -33,7 +33,16 @@
           <h2 id="portfolio-projects-title">Selected Systems Work</h2>
 
           <div class="portfolio-projects__grid">
-            {{ content }}
+            {% assign featured_projects = site.data.projects | where: "featured", true %}
+            {% assign standard_projects = site.data.projects | where: "featured", false %}
+            {% for project in featured_projects %}
+              {% include project-card.html project=project %}
+            {% endfor %}
+            {% for project in standard_projects %}
+              {% unless project.directory_only %}
+                {% include project-card.html project=project %}
+              {% endunless %}
+            {% endfor %}
           </div>
         </div>
       </section>

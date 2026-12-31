@@ -39,16 +39,3 @@ residency:
   environment: Local VMs and Kubernetes
   status: Active
 ---
-
-{% assign featured_projects = site.data.projects | where: "featured", true %}
-{% assign standard_projects = site.data.projects | where: "featured", false %}
-
-{% for project in featured_projects %}
-  {% include project-card.html project=project %}
-{% endfor %}
-
-{% for project in standard_projects %}
-  {% unless project.directory_only %}
-    {% include project-card.html project=project %}
-  {% endunless %}
-{% endfor %}
