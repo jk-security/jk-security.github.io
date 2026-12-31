@@ -28,7 +28,7 @@ This is a fast-moving field, and many enterprise patterns are still emerging. Th
 
 A direct engineering challenge is:
 
-> How can we optimize agent autonomy while maintaining human visibility and control ΓÇö closer to human-on-the-loop than human-in-the-loop?
+> How can we optimize agent autonomy while maintaining human visibility and control — closer to human-on-the-loop than human-in-the-loop?
 
 Some follow-on questions include:
 
@@ -83,7 +83,7 @@ Those are exactly the areas where unbounded agent autonomy is risky, but over-go
 
 The operating model has evolved through several iterations.
 
-### V0 ΓÇö Manual ChatGPT-Assisted Development
+### V0 — Manual ChatGPT-Assisted Development
 
 V0 was not agentic in the strict sense. I used ChatGPT as a coding and design assistant while making changes manually in VS Code.
 
@@ -124,7 +124,7 @@ That virtualized environment was useful because it reduced concern about running
 
 Most work was done in userspace, with root escalation only when required for package installation or environment setup.
 
-### V1 ΓÇö Multi-Agent Codex Development
+### V1 — Multi-Agent Codex Development
 
 V1 introduced concurrent Codex development.
 
@@ -210,7 +210,7 @@ The practical lesson was:
 
 > Agentic systems still need clear authority, scope, validation, and stop conditions, but they may not need as many standing personas, review gates, and procedural controls as I initially assumed.
 
-### V2 ΓÇö Simplified LEFT / RIGHT Developer Instances
+### V2 — Simplified LEFT / RIGHT Developer Instances
 
 V2 was not simply a cleaner governance model. It was a deliberate counter-pressure against V1's over-governance.
 
@@ -374,7 +374,7 @@ Logs had to be sanitized. They could not include secrets, real sensitive data, p
 
 The Markdown logs performed better in V2 than in V1, but they were still limited. They were useful to read, but difficult to query, aggregate, compare, or analyze over time.
 
-### V3 ΓÇö LogQ Event Stream and Agent Observability
+### V3 — LogQ Event Stream and Agent Observability
 
 V3 keeps the V2 controlled-autonomy direction, but changes the logging model.
 
@@ -670,7 +670,7 @@ V1 used LEFT, RIGHT, and UNBOUND.
 
 V2 uses only LEFT and RIGHT.
 
-V2's LEFT and RIGHT instances seemed like a good optimization on cost. I rarely ran up against token limits, and there was still meaningful design and project-management work I could do in the 10ΓÇô15 minutes between agent runs.
+V2's LEFT and RIGHT instances seemed like a good optimization on cost. I rarely ran up against token limits, and there was still meaningful design and project-management work I could do in the 10–15 minutes between agent runs.
 
 A future V3 operating pattern will likely retain the current two-instance model unless a third instance has a clear role that improves throughput without adding too much coordination or observability overhead.
 
@@ -721,10 +721,8 @@ The core skills being developed are:
 The goal is not to prove that agents can replace software engineering judgment.
 
 The goal is to use agents while making the judgment visible.
+
 ## Related Pages
 
 - [LogQ](/projects/agentic-development/logq/)
-- [Operating Model](/projects/agentic-development/operating-model/)
-- [Measurement Roadmap](/projects/agentic-development/measurement-roadmap/)
-- [Lessons Learned](/projects/agentic-development/lessons-learned/)
 - [MockCo](/projects/mockco/)

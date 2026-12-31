@@ -467,17 +467,13 @@ textarea:focus-visible {
   position: relative;
   display: flex;
   flex-direction: column;
-  grid-column: span 2;
+  grid-column: span 3;
   min-width: 0;
   padding: $space-5;
   background: $color-surface;
   border: $border-standard;
   border-radius: $radius-medium;
   box-shadow: $shadow-subtle;
-}
-
-.project-card--featured {
-  grid-column: span 3;
 }
 
 .project-card__header {

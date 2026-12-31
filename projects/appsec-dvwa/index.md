@@ -1,41 +1,21 @@
 ---
 layout: page
 title: AppSec DVWA
-subtitle: Exploit Validation and Secure Remediation Lab
+subtitle: Application security analyst training
 status: Paused
 toc: true
 permalink: /projects/appsec-dvwa/
 ---
 
-AppSec DVWA was a hands-on application-security training project built around a modified version of [Damn Vulnerable Web Application](https://github.com/digininja/DVWA). I used it to practice and document the full remediation loop: reproduce vulnerable behavior, inspect the code path, change the implementation, rebuild the application, and verify that the exploit no longer worked.
+In January 2026, I adapted [DVWA](https://github.com/digininja/DVWA) for security practitioners learning to trace scanner findings to PHP code. I fixed selected findings with AI assistance and checked those changes by rescanning and testing.
 
-The project began as an earlier technical-upskilling effort, was revisited in early 2026, and was paused after the last substantial work in January 2026. It remains useful as a record of the application-security and training-environment design work completed at that point.
+The lab is paused. The modules below describe the intended exercises.
 
 {% include page-toc.html %}
 
 ## Operational Problem
 
-Application-security work requires more than recognizing a scanner finding or reproducing a payload.
-
-The harder engineering problem is connecting several forms of evidence:
-
-```text
-finding
-  -> vulnerable code path
-  -> runtime behavior
-  -> exploit impact
-  -> remediation
-  -> rebuild
-  -> security re-test
-```
-
-The project was designed around that complete loop.
-
-The central thesis was:
-
-> Validated remediation is stronger evidence of understanding than exploit reproduction alone.
-
-A learner should be able to explain where attacker-controlled input entered the application, which unsafe assumption or primitive created the vulnerability, how the code change altered that behavior, and what evidence demonstrated that the original exploit path had been removed.
+A scanner can point to a problem. I wanted analysts to explain why the code behaved that way, make a change and test the result.
 
 ## Lab Architecture
 
@@ -253,20 +233,7 @@ The Observer service was intended to provide deterministic lab-controlled extern
 
 ## Evidence
 
-A dedicated portfolio evidence pass was not completed before the project was paused.
-
-The current page therefore documents the architecture, training model, vulnerability modules, and remediation approach without presenting runtime screenshots as proof artifacts.
-
-A future evidence pass could add a small set of representative examples:
-
-- Codespaces or Docker Compose runtime state;
-- one vulnerable code path and exploit result;
-- the corresponding secure code change;
-- a failed exploit attempt after remediation;
-- scanner output before and after the fix;
-- Observer evidence for one cross-boundary vulnerability.
-
-Those artifacts should be collected from the actual project state rather than reconstructed solely for presentation.
+The modules describe the planned training sequence. I have not published a complete set of before-and-after results.
 
 ## Key Decisions
 
@@ -323,20 +290,11 @@ These limitations are retained here because they describe the actual maturity of
 ## Status at Pause
 {: .toc-ignore }
 
-The last substantial work on AppSec DVWA was in January 2026.
-
-At that point, the project had established the modified DVWA training target, containerized/Codespaces development model, two-mode remediation concept, Observer service direction, and documentation for several core vulnerability classes.
-
-Work was paused while later Technical Residency efforts shifted toward MockCo architecture, agentic development, and structured observability.
-
-The project could be resumed as a dedicated application-security training track, but this page describes the system as it existed when that work stopped rather than presenting planned features as current capability.
+I paused the lab in January 2026 with a containerized training target, two application modes and notes for the exercises.
 
 ## My Contribution
-{: .toc-ignore }
 
-I designed the remediation-focused training model, adapted the DVWA environment, built the container/Codespaces workflow, defined the `Insecure` / `Secure` comparison model, developed the Observer concept, and worked through vulnerability-specific remediation patterns.
-
-The project also served as an earlier human-led development baseline: I used ChatGPT for design support, troubleshooting, explanation, and review while applying and validating implementation changes directly.
+I designed the exercises, adapted the PHP code and checked selected fixes. I used AI for troubleshooting and review.
 
 ## Related Pages
 {: .toc-ignore }

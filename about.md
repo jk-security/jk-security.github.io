@@ -33,26 +33,13 @@ I believe that a systems view is increasingly important as software and IT deliv
 
 ## Technical Residency
 
-Security leadership creates distance from implementation over time.
-
-Large programs depend on teams, platforms, vendors, governance, and executive decision-making. That scale is necessary, but it can weaken direct contact with the systems being governed.
-
-The technical residency is my effort to resist that drift—to not go gently into that good night.
-
-It is a long-running program of:
-
-- building software;
-- designing systems;
-- debugging failures;
-- testing security controls;
-- reviewing implementation tradeoffs;
-- studying distributed systems and reliability;
-- experimenting with AI coding agents;
-- documenting technical decisions and lessons.
-
-The objective is to keep leadership judgment grounded in current engineering practice and ensure my technical capability remains sufficient to engage directly, when needed, with my teams and counterparts across engineering, infrastructure, and other technology functions.
+Since May 2026, I have used an independent lab with synthetic data to explore security engineering decisions. I design the systems, define acceptance criteria and approve releases. Coding agents write most of the software and automated tests.
 
 ## Current Work
+
+### Vuln Checker
+
+[Vuln Checker](/projects/vuln-checker/) shows how an analyst can correct a product name without losing later inventory updates.
 
 ### MockCo
 
@@ -79,20 +66,7 @@ The underlying question is practical:
 
 ### Application Security Practice
 
-[AppSec DVWA](/projects/appsec-dvwa/) is a paused application-security remediation lab based on a modified, containerized DVWA environment.
-
-The project focused on the complete remediation loop:
-
-```text
-reproduce exploit
-  -> inspect vulnerable behavior
-  -> change code
-  -> rebuild
-  -> re-test
-  -> explain the result
-```
-
-This remains part of the portfolio as an earlier hands-on application-security workstream rather than an active development project. I expect to revisit the remaining labs selectively as they become useful to the broader residency work.
+In January 2026, I adapted [DVWA](/projects/appsec-dvwa/) with AI assistance to teach security practitioners how to trace findings to PHP code. I rescanned and tested selected fixes. The lab is paused.
 
 ## Technical Leadership Perspective
 
