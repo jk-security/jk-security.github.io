@@ -107,7 +107,7 @@ Those costs are part of the design exercise. The objective is to understand what
 
 ## Security Operations Platform
 
-The Security Operations Platform checks incoming inventory and vulnerability records before analysts use them.
+The Security Operations Platform checks incoming inventory and vulnerability records before analysts use them. Development is paused. The design informs the [Exposure Management Platform](/projects/vuln-checker/).
 
 Representative inputs include:
 
@@ -176,7 +176,7 @@ Concurrent AI coding agents operate through the separate [Agent Harness](/projec
 
 That harness defines agent scope, working-copy isolation, stop conditions, validation expectations, Git authority, and Human Lead decision boundaries.
 
-[LogQ](/projects/agentic-development/logq/) provides structured telemetry for the agentic development process. It is intentionally separate from future observability for the MockCo applications themselves.
+[LogQ](/projects/agentic-development/logq/) provides structured telemetry for the agentic development process. I plan to extend collection to MockCo applications.
 
 ## Public Artifact Model
 
@@ -205,9 +205,7 @@ Current limitations include:
 - identity, recovery, observability, and analytics remain incomplete;
 - several target-state designs intentionally precede their full implementation;
 - the browser uses lab keys for synthetic documents, with production key custody and recovery still open;
-- the Security Operations Platform continues to evolve from ingestion and promotion foundations toward broader exposure-management workflows;
-- operational behavior is demonstrated selectively rather than through production-scale load or availability targets;
-- agentic-development observability through LogQ should not be confused with application observability for MockCo services.
+- operational behavior is demonstrated selectively rather than through production-scale load or availability targets.
 
 These boundaries are useful because they keep architectural claims tied to the actual maturity of the system.
 

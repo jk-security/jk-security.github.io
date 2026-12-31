@@ -1006,6 +1006,7 @@ textarea:focus-visible {
   }
 
   .portfolio-hero__action {
+    box-sizing: border-box;
     width: 100%;
   }
 }
@@ -1240,15 +1241,9 @@ textarea:focus-visible {
 }
 
 .portfolio-technical-decisions h2 {
-  margin-bottom: $space-2;
+  margin-bottom: $space-5;
   padding-bottom: $space-2;
   border-bottom: 2px solid $color-accent;
-}
-
-.portfolio-technical-decisions__intro {
-  max-width: none;
-  margin-bottom: $space-5;
-  color: $color-text-muted;
 }
 
 .portfolio-technical-decisions__list {

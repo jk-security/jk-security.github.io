@@ -20,6 +20,8 @@ Across runs, I could see which checks agents reported passing. I couldn't always
 
 **Status.** Local collection is active. Final acceptance checks are pending. Parsing closed segments, replay and analytics are planned.
 
+I originally designed LogQ for the [Agent Harness](/projects/agentic-development/agent-harness/). I plan to reuse the collector for high-volume event logging in [MockCo](/projects/mockco/), the [Exposure Management Platform](/projects/vuln-checker/) and [Autonomous Organization Infrastructure](/projects/autonomous-organization-infrastructure/). The goal is to compare behavior across runs and spot changes over time.
+
 {% include page-toc.html %}
 
 ## Operational Problem

@@ -1,102 +1,90 @@
 - id: vuln-checker
-  latest_milestone: "The v0.2 alpha includes a revision test for edits, new imports and released overrides."
+  latest_milestone: "NetMap loaded a simulated network into Neo4j. Both modules are in development."
   name: Exposure Management Platform
-  subtitle: Inventory revisions and analyst overrides
+  subtitle: CVE matching and network mapping
   route: /projects/vuln-checker/
   status: Active
   repository_url: ""
   summary: >-
-    An analyst corrects a product name. The next inventory import changes it
-    again. Which value should the system use to assess exposure?
+    I’m developing two modules. One matches installed software to known
+    vulnerabilities (CVEs). NetMap builds a network graph from the IP
+    addresses, interfaces and neighbors that endpoint agents report.
   tags:
-    - Exposure management
-    - Data provenance
-    - FastAPI
-    - PostgreSQL
+    - Vulnerability management
+    - Network topology
+    - Neo4j
   image: ""
   featured: true
 
-- id: secapp
-  latest_milestone: "The React panel and API share a loopback address. The page and asset checks passed."
-  name: Security Operations Platform
-  subtitle: Records across trust boundaries
-  route: /projects/mockco/security-operations-platform/
+- id: logq
+  latest_milestone: "Local collection is active. Final acceptance checks are pending."
+  name: LogQ
+  subtitle: Event logging for long-term analysis
+  route: /projects/agentic-development/logq/
   status: Active
   repository_url: ""
   summary: >-
-    In MockCo, a simulated enterprise, the receiving service decides
-    which inventory and vulnerability records to accept. Analysts can
-    trace a finding back to its source.
+    LogQ started with coding agents. I plan to use it for high-volume
+    event logging across MockCo, the Exposure Management Platform and
+    Autonomous Organization Infrastructure.
   tags:
-    - Security operations
-    - Exposure management
-    - Data promotion
-    - Correlation
+    - Observability
+    - Agent telemetry
+    - Event streams
   image: ""
-  image_alt: Workflow showing reviewed vulnerability and inventory records becoming correlated security findings
-  image_caption: Reviewed inputs are promoted, correlated, and converted into explainable findings.
+  featured: true
+
+- id: autonomous-organization-infrastructure
+  latest_milestone: "Two simulated departments shared a gateway in a local Kubernetes test."
+  name: Autonomous Organization Infrastructure
+  subtitle: Running persistent AI agents on Kubernetes
+  route: /projects/autonomous-organization-infrastructure/
+  status: Active
+  repository_url: ""
+  summary: >-
+    How can agents delegate work and recover from interruptions without
+    gaining access to another team’s data? I’m testing those boundaries
+    with separate work queues and storage on a local cluster.
+  tags:
+    - Kubernetes
+    - Workload isolation
+    - Recovery
+  image: ""
   featured: false
 
 - id: member-portal
   latest_milestone: "The browser reported success. End-to-end decryption remains unverified."
   name: Member Portal
-  subtitle: Access to protected documents
+  subtitle: Client-side decryption and incident response
   route: /projects/mockco/member-portal/
   status: Active
   repository_url: ""
   summary: >-
-    Members authenticate again to retrieve a protected document.
-    The captured response contained ciphertext and no plaintext field.
+    If an attacker stole a health insurer’s document store, what could they read?
+    The goal is to let members open encrypted envelopes in their browsers
+    while keeping the contents private even from the insurer.
   tags:
-    - Secure architecture
-    - Protected data
-    - Trust boundaries
-    - Authorization
+    - Incident response
+    - Encryption
+    - Access control
   image: ""
-  image_alt: Member Portal data flow showing protected records crossing security zones while remaining encrypted
-  image_caption: The design limits routine decryption to authorized endpoints.
   featured: false
 
-- id: logq
-  latest_milestone: "Local collection is active. Final acceptance checks are pending."
-  name: LogQ
-  subtitle: Investigative Telemetry for AI Agents
-  route: /projects/agentic-development/logq/
-  status: Active
-  repository_url: ""
-  summary: >-
-    A local collector records what coding agents report. I reviewed the
-    logs to see whether I could reconstruct their actions.
-  tags:
-    - Observability
-    - Event streams
-    - Reconciliation
-    - Agent telemetry
-  image: ""
-  image_alt: LogQ event flow from coding agents through local collection into closed append-only JSONL segments
-  image_caption: Agent events are collected, persisted, closed into segments, and reconciled.
-  featured: true
 - id: agent-harness
-  latest_milestone: "The V3 operating model is active with bounded work lanes, explicit Human Lead authority, and LogQ-backed observability."
+  latest_milestone: "The third iteration introduced structured event logging through LogQ."
   name: Agent Harness
   subtitle: Delegated Authority and Execution
   route: /projects/agentic-development/agent-harness/
-  status: Active
+  status: Paused
   repository_url: ""
   summary: >-
-    Agent Harness is an operating model for governed multi-agent software
-    development. It defines agent roles, bounded authority, work allocation,
-    validation requirements, stop conditions, and Human Lead control, with LogQ
-    providing the telemetry needed to measure whether those controls are
-    effective.
+    I defined which changes coding agents could make independently,
+    when they had to stop and what evidence I needed to approve their work.
   tags:
     - Agent governance
-    - Bounded autonomy
-    - Validation evidence
-    - Development workflow
+    - Code review
+    - Validation
   image: ""
-  image_alt: Agent Harness workflow showing bounded agents producing validated work for Human Lead review
-  image_caption: Bounded agent workstreams converge on validation and Human Lead acceptance.
   featured: false
 
 - id: appsec-dvwa
@@ -117,4 +105,26 @@
   image: ""
   image_alt: DVWA remediation lifecycle from exploit reproduction through source correction, rebuild, and security re-test
   image_caption: The intended exercise connects a finding to a code change and a retest.
+  featured: false
+
+- id: secapp
+  latest_milestone: "The React panel and API share a loopback address. The page and asset checks passed."
+  name: Security Operations Platform
+  subtitle: Records across trust boundaries
+  route: /projects/mockco/security-operations-platform/
+  status: Paused
+  directory_only: true
+  repository_url: ""
+  summary: >-
+    In MockCo, a simulated enterprise, the receiving service decides
+    which inventory and vulnerability records to accept. Analysts can
+    trace a finding back to its source.
+  tags:
+    - Security operations
+    - Exposure management
+    - Data promotion
+    - Correlation
+  image: ""
+  image_alt: Workflow showing reviewed vulnerability and inventory records becoming correlated security findings
+  image_caption: Reviewed inputs are promoted, correlated, and converted into explainable findings.
   featured: false

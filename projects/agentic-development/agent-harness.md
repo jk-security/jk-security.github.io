@@ -2,12 +2,12 @@
 layout: page
 title: Agent Harness
 subtitle: Delegated Authority and Execution
-status: Work in progress
+status: Paused
 toc: true
 permalink: /projects/agentic-development/agent-harness/
 ---
 
-Agent Harness is the multi-agent development governance and observability workstream for my technical portfolio. It explores how far AI coding agents can be trusted to perform real software work autonomously while preserving enough visibility, reviewability, and human authority to keep the system safe.
+**Paused.** Agent Harness is the multi-agent development governance and observability workstream for my technical portfolio. It explores how far AI coding agents can be trusted to perform real software work autonomously while preserving enough visibility, reviewability, and human authority to keep the system safe.
 
 This project runs alongside MockCo. MockCo is the architecture and enterprise systems lab. The agentic development track is the meta-layer: how the work is assigned, bounded, reviewed, validated, observed, measured, and improved when AI agents are part of the development process.
 

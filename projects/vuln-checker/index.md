@@ -1,16 +1,26 @@
 ---
 layout: page
 title: Exposure Management Platform
-subtitle: Inventory revisions and analyst overrides
+subtitle: CVE matching and network mapping
 permalink: /projects/vuln-checker/
 description: >-
-  How a field-level override preserves an analyst's correction while new
-  inventory evidence arrives.
+  Two modules in development match software to known vulnerabilities and
+  map network relationships from endpoint observations.
 ---
 
-## What happens when a new import contradicts an analyst?
+I’m developing two modules to answer two questions. Which assets run software affected by a known vulnerability? Where do those assets sit on the network?
 
-I designed the Exposure Management Platform to assess software inventory against known vulnerabilities. Analysts need to correct product names without losing the original evidence. I kept the latest import and the analyst's decision separate for each field.
+The design builds on my [Security Operations Platform](/projects/mockco/security-operations-platform/) work in MockCo, where analysts could trace a vulnerability finding back to the source inventory.
+
+## How NetMap builds the network map
+
+Windows and Linux agents report interfaces, IP addresses, routes and nearby devices. NetMap combines those observations into a graph in Neo4j. I keep the original snapshots so I can revise the rules for connecting devices and rebuild the map without collecting the data again.
+
+The lab pipeline has loaded a simulated network into Neo4j. It runs in discrete steps.
+
+## How CVE matching uses inventory
+
+The matcher compares software inventory with the affected products and versions listed in CVE records. A product name can change between imports, so I kept the source record separate from an analyst’s correction.
 
 | Event | Latest import | Name used for assessment |
 |---|---|---|
@@ -30,5 +40,3 @@ Software Inventory and CVE Inventory retain the source records. Matcher compares
 I set the architecture and acceptance criteria. Coding agents wrote most of the code and automated tests.
 
 **Lab status.** The example comes from `tests/test_revisions.py` in the v0.2 alpha (`next/v0.2`). The main branch remains at v0.1. Checks against existing lab data and host network access are pending. A separate preview used archived records. Live provider intake remains unverified.
-
-The [Security Operations Platform](/projects/mockco/security-operations-platform/) shows how a receiving service decides which records to accept across a trust boundary.

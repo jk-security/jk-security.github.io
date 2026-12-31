@@ -1,34 +1,32 @@
 ---
 layout: portfolio-home
-title: Security engineering in practice
+title: "Technical Portfolio: Secure System Engineering"
 introduction: >-
-  I lead application security and vulnerability management teams.
-  In my independent lab, I design security tools, set acceptance criteria
-  and approve releases. Coding agents write most of the software and
-  automated tests.
+  Current technical work and deliberate upskilling across secure systems
+  engineering, application security, distributed systems, cloud-native
+  infrastructure, and governed AI-assisted development.
 primary_action:
-  label: Trace an exposure decision
-  route: /projects/vuln-checker/
+  label: Explore Projects
+  route: /projects/
 secondary_action:
   label: About the Technical Residency
   route: /about/#technical-residency
 technical_decisions:
   - project: Member Portal
-    title: Keep routine plaintext at the authorized endpoint
+    title: Decrypt documents in the member’s browser
     summary: >-
-      The captured document bundle contained ciphertext and no plaintext
-      field. The browser reported success. Independent verification of
-      end-to-end decryption remains open.
+      The captured response contained an encrypted envelope. The browser
+      reported success, but I haven’t independently verified end-to-end decryption.
     route: /projects/mockco/member-portal/#key-decisions
-  - project: Security Operations Platform
-    title: Production-controlled promotion
+  - project: Exposure Management Platform
+    title: Keep the evidence behind the network map
     summary: >-
-      Lower-trust vulnerability and inventory records are staged in the DMZ.
-      Production initiates retrieval, validates and normalizes the evidence, and
-      explicitly accepts or rejects it before it becomes authoritative state.
-    route: /projects/mockco/security-operations-platform/#key-decisions
+      NetMap stores each device’s observations separately from the graph.
+      I can revise the mapping rules and rebuild the graph without
+      collecting new data.
+    route: /projects/vuln-checker/#how-netmap-builds-the-network-map
   - project: LogQ
-    title: Keep telemetry off the agent critical path
+    title: Keep agents running while the collector writes to disk
     summary: >-
       Agents send events without waiting for the collector to save them.
       This avoids storage delays, but a successful send cannot confirm
@@ -36,9 +34,9 @@ technical_decisions:
     route: /projects/agentic-development/logq/#key-decisions
 residency:
   active_since: May 2026
-  current_focus: CKA study
-  current_focus_route: /cka-study/
-  environment: Synthetic enterprise lab
+  current_focus: Autonomous Organization Infrastructure
+  current_focus_route: /projects/autonomous-organization-infrastructure/
+  environment: Local VMs and Kubernetes
   status: Active
 ---
 
@@ -50,5 +48,7 @@ residency:
 {% endfor %}
 
 {% for project in standard_projects %}
-  {% include project-card.html project=project %}
+  {% unless project.directory_only %}
+    {% include project-card.html project=project %}
+  {% endunless %}
 {% endfor %}
