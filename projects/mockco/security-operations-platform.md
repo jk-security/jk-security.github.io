@@ -7,14 +7,9 @@ toc: true
 permalink: /projects/mockco/security-operations-platform/
 ---
 
-SecApp is MockCo's end-to-end exposure-management platform. It brings together endpoint inventory, vulnerability intelligence, trust-boundary controls, durable data processing, correlation, prioritization, and analyst workflow in one distributed application.
+I designed SecApp so the receiving service controls which inventory and vulnerability records enter MockCo's simulated Production zone. The service retrieves staged records, checks them and keeps their origin with each accepted record.
 
-The project explores how security tooling should operate across multiple zones and service boundaries: externally influenced data enters through the DMZ, Production establishes trusted operational state, and analysts receive a simplified view of the resulting exposure picture.
-
-The central long-term challenge is not simply matching software to CVEs. It is deciding which findings matter by combining inventory, vulnerability data, application context, system context, evidence quality, and analyst judgment into an explainable prioritization model.
-
-The current implementation starts with deliberately simple correlation so that the surrounding system can be built and validated first: ingestion, promotion, persistence, provenance, finding generation, and workflow. More advanced correlation and contextual prioritization will be reviewed once SecApp contains a broader and more representative dataset.
-
+Analysts can [trace a finding](#relationship-traversal) from a software product to an affected endpoint. Matching uses a limited set of rules. Contextual risk scoring is planned.
 
 {% include page-toc.html %}
 
@@ -119,7 +114,7 @@ SecApp is an active local systems lab, not a production deployment.
 | Contextual risk prioritization and automated signal-collection model | Planned |
 | Finding triage, collaboration, and finding-relevant audit history | Implemented |
 | Accepted-risk workflow | Implemented |
-| Container-packaged SecOps Panel and browser access | Implemented and validated |
+| React panel and browser access | Packaged with the API. Page and asset checks passed on loopback. |
 | Live CVE provider integration | Planned |
 | Workload-wide endpoint reporting | Planned |
 | Enterprise identity and authorization | Planned |
@@ -334,24 +329,13 @@ The AI should support analyst judgment rather than silently establish authoritat
 ## Next Milestone
 {: .toc-ignore }
 
-The immediate milestone is to complete JKS-020B:
+The API serves the React panel at `127.0.0.1:8080/secops/`. The recorded checks returned HTTP 200 for the page and a built asset. The [screenshots](#relationship-traversal) show the analyst workflow on synthetic data.
 
-1. package the React panel into the SecApp API image;
-2. provide loopback-only, same-origin browser access;
-3. review visible UI language against the current implementation;
-4. correct stale presentation where necessary;
-5. seed representative synthetic workflow state;
-6. capture implementation and validation evidence;
-7. sanitize and approve the public assets;
-8. add those assets to this case study.
-
-After a broader body of accepted inventory and vulnerability data exists, the correlation model will receive a separate design review before more advanced matching or AI-assisted analysis is presented as an implemented capability.
+The remaining review covers panel wording and the scope of the published examples. Scheduled promotion and live vulnerability intake remain planned.
 
 ## My Contribution
 
-I defined the SecApp architecture, trust boundaries, security requirements, promotion model, failure expectations, validation criteria, and acceptance decisions. I reviewed implementation changes, challenged design assumptions, exercised runtime and failure behavior, and directed corrections where the implementation did not preserve the intended security model.
-
-AI coding agents implemented bounded changes across the FastAPI services, PostgreSQL persistence, React panel, tests, and supporting documentation. I used the agents as implementation and analysis tools while retaining responsibility for architecture, requirements, review, validation strategy, and final acceptance.
+I specified which service could initiate transfers, how retries should behave and what evidence was required for acceptance. Coding agents implemented most of the services, panel and tests.
 
 ## Relationship to MockCo
 {: .toc-ignore }

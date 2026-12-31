@@ -7,11 +7,9 @@ toc: true
 permalink: /projects/mockco/member-portal/
 ---
 
-Member Portal is MockCo's customer-facing application for a synthetic health-insurance enterprise. It combines a React browser application, an exact-route DMZ relay, a Production backend, and PostgreSQL-backed operational state.
+I designed the Member Portal for MockCo, a simulated health insurer. The portal checks who can access a document and when they must authenticate again.
 
-The project explores how a public application can expose sensitive workflows without turning its DMZ or backend services into broad plaintext or authorization boundaries.
-
-The current implementation validates member-scoped access, recent step-up controls, mutation safety, delegated access, security-account workflows, and a bounded browser-decryption path for synthetic protected documents.
+The [captured response](#protected-envelope-response-proof) contained ciphertext and no `plaintext` field. The browser reported success. I did not independently verify end-to-end decryption.
 
 {% include page-toc.html %}
 
@@ -22,14 +20,14 @@ The current implementation validates member-scoped access, recent step-up contro
    src="/assets/images/member-portal/member-portal-diagram.png"
    link="/assets/images/member-portal/member-portal-diagram.png"
    alt="Member Portal architecture showing the member workstation, exact-route DMZ relay, Production backend, and Production PostgreSQL."
-   caption="The implemented request path runs from the member browser through an exact-route DMZ relay to the Production backend and PostgreSQL metadata store. Protected-document envelopes return through the same relay path. A bounded lab-only Web Crypto flow decrypts synthetic document fixtures in browser memory."
+   caption="The browser requests a protected document through an exact-route DMZ relay. The backend checks access and returns an encrypted bundle."
 %}
 
 The runtime separates four responsibilities:
 
 | Component | Responsibility |
 |---|---|
-| Member browser | Presents member workflows and performs the bounded lab-only document decrypt operation. |
+| Member browser | Requests an encrypted bundle and reports the result of the local decryption attempt. |
 | DMZ relay | Serves the frontend and forwards only explicitly implemented Member Portal routes. |
 | Production backend | Enforces session, member-scope, step-up, CSRF, idempotency, and workflow rules. |
 | Production PostgreSQL | Stores synthetic operational state, public references, sessions, grants, devices, preferences, and audit projections. |
@@ -82,19 +80,7 @@ Idempotent replay returns the original completed result rather than duplicating 
 
 ### Protected-document handling
 
-The backend returns a public protected-document envelope containing ciphertext and the metadata required by the bounded lab workflow.
-
-The relay and backend do not decrypt the document.
-
-For supported synthetic fixtures, the browser:
-
-- derives a lab key with PBKDF2;
-- decrypts AES-256-GCM ciphertext with Web Crypto;
-- holds plaintext only in React component state;
-- clears plaintext on explicit clear, failure, document change, section exit, or logout;
-- reports only a sanitized decrypt outcome to the backend.
-
-This demonstrates the client-side contract. It is not a production key-management design.
+The backend returns an encrypted document and public metadata. The relay forwards the bundle. For synthetic documents, the browser code derives a lab key with PBKDF2 and calls Web Crypto for AES-GCM decryption. The design keeps plaintext in component state, clears it on exit or failure and reports a sanitized outcome.
 
 ### Account-security workflows
 
@@ -111,7 +97,7 @@ These views are projections over Production state rather than direct database or
 
 ## Current Implementation
 
-Member Portal is an active local systems lab, not a production healthcare application.
+The table describes the synthetic document lab shown in the captures below. Validation entries refer to recorded lab checks.
 
 | Capability | State |
 |---|---|
@@ -127,13 +113,13 @@ Member Portal is an active local systems lab, not a production healthcare applic
 | Session, device, and grant revocation | Implemented and validated |
 | Security activity and overview projections | Implemented |
 | Protected-document envelope retrieval | Implemented for synthetic fixtures |
-| Browser Web Crypto decrypt | Lab-only synthetic document path |
+| Browser Web Crypto | Client implementation present. Outcome reported by the browser. |
 | Production identity provider and MFA | Not implemented |
 | Production key custody and recovery | Not implemented |
-| Crown-Jewel runtime integration | Not implemented |
+| Live Crown-Jewel storage | Unverified in this exercise |
 | Complete zone-aware container packaging | Not implemented |
 
-Profile and claim APIs can expose protected-envelope metadata, but the browser-decryption implementation is currently limited to bounded synthetic document fixtures.
+Separate work added a client for wrapped profile and claim bundles and a workflow for authorized downloads. Neither establishes live key custody or recovery.
 
 ## Evidence
 
@@ -160,16 +146,16 @@ The test uses synthetic identities, records, credentials, and protected-document
 
 ### Protected-envelope response proof
 
-The protected-document API returns ciphertext and public envelope metadata rather than plaintext. The evidence below records the repository revision, successful login and recent step-up, the protected-bundle response status, and a sanitized projection of the response fields.
+The capture shows selected response fields after login and step-up authentication.
 
 {% include runtime-evidence-figure.html
    label="Protected-envelope response"
    src="/assets/images/member-portal/member-portal-protected-envelope-evidence.png"
    alt="Terminal output showing a successful protected-document bundle request and a sanitized encrypted-envelope response without plaintext."
-   caption="The relay-path request returns a protected synthetic document bundle with encryption and KDF metadata, a nonzero ciphertext length, browser-decrypt availability, and explicit confirmation that plaintext is neither available nor present in the response."
+   caption="The synthetic bundle has a nonzero ciphertext length, encryption metadata and no plaintext field."
 %}
 
-The collection procedure is retained as a small Bash script so the result can be reproduced without publishing cookies, CSRF values, ciphertext, or the synthetic password.
+The [collection script](https://github.com/jk-security/jk-security.github.io/blob/main/evidence/member-portal/jks-022/collect-protected-envelope-evidence.sh) requires the private lab. It checks the response fields without printing credentials or ciphertext.
 
 {% include runtime-evidence-figure.html
    label="Evidence collection script"
@@ -178,16 +164,7 @@ The collection procedure is retained as a small Bash script so the result can be
    caption="The script authenticates through the DMZ relay, performs synthetic recent step-up, requests the protected bundle, and prints only the fields required to demonstrate the encrypted-envelope contract."
 %}
 
-The response proof demonstrates:
-
-- successful access only after authenticated session and recent step-up;
-- a protected document and bundle reference;
-- ciphertext encoding and nonzero ciphertext length;
-- declared encryption and key-derivation metadata;
-- browser-decrypt availability for the lab fixture;
-- `plaintext_available: false`;
-- absence of a `plaintext` response field;
-- `lab_only: true`.
+The response declared `plaintext_available: false`. The script also checked for a top-level `plaintext` field and found none.
 
 ### Runtime boundary validation
 
@@ -212,7 +189,7 @@ The screenshot proves local listener and storage exposure. It does not claim tha
    src="/assets/images/member-portal/member-portal-protected-document-flow.png"
    link="/assets/images/member-portal/member-portal-protected-document-flow.png"
    alt="Sequence diagram showing Member Portal authorization, recent step-up enforcement, protected-document delivery, browser decryption, and sanitized audit reporting."
-   caption="The protected-document flow validates session state, recent step-up, and member scope before releasing ciphertext and public envelope metadata. Lab-only Web Crypto decryption occurs in browser memory, and only a sanitized decrypt-outcome event returns through the DMZ relay."
+   caption="The design requires a valid session, recent step-up and member authorization before the browser receives a bundle. The browser reports the outcome through the relay."
 %}
 
 The decrypt outcome is client-reported. The backend records the sanitized event but does not independently prove that browser decryption succeeded.
@@ -221,11 +198,7 @@ The decrypt outcome is client-reported. The backend records the sanitized event 
 
 ### Keep routine plaintext at the authorized endpoint
 
-The target architecture minimizes where protected content is decrypted. In a conventional enterprise application, application or middleware services often decrypt sensitive records in order to process or present them. The Member Portal design instead aims to keep protected content encrypted across storage and intermediary service boundaries and make the authorized endpoint the routine plaintext boundary.
-
-The implemented lab validates only part of that model: the relay and backend return a protected-document envelope without decrypting it, and supported synthetic fixtures are decrypted in browser memory with Web Crypto. The current runtime does not include live Crown-Jewel storage, production key custody, or a production recovery path.
-
-A production design would still require controlled break-glass or recovery mechanisms for exceptional access. Those paths should be explicit, strongly authorized, auditable, and separated from the normal request path rather than creating a standing enterprise-wide decrypt capability.
+I designed the portal so that the authorized browser handles routine decryption. The captured response supports the delivery part of that design. Production key custody, recovery and exceptional access remain open.
 
 ### The DMZ relays explicit routes; it does not expose a generic proxy
 
@@ -245,18 +218,9 @@ Network retries are normal in distributed systems.
 
 Mutation request references allow replay to converge on the original result without creating duplicate grants, revocations, audit records, or preference changes.
 
-### Browser plaintext remains bounded
+### Limit plaintext in the browser
 
-For the implemented lab path, plaintext exists only in browser component state.
-
-The browser does not store plaintext or decrypt material in:
-
-- local storage;
-- session storage;
-- cookies;
-- URLs;
-- relay logs;
-- backend logs.
+The design keeps plaintext in component state and excludes it from persistent browser storage, URLs and service logs.
 
 ### Errors reveal only necessary information
 
@@ -283,8 +247,8 @@ The current implementation is intentionally bounded:
 
 - identity and step-up are synthetic;
 - protected-document fixtures use lab credentials and lab-derived keys;
-- only the synthetic document path performs browser decryption;
-- the Crown-Jewel storage and key-wrapping path is not runtime-wired;
+- the capture covers a synthetic document and a client-reported outcome;
+- the exercise does not establish live Crown-Jewel storage or key custody;
 - the relay and backend currently run as host processes;
 - PostgreSQL is loopback-published for local development;
 - the project does not demonstrate production recovery, hardware-backed key custody, availability, scale, or operational SLOs.
@@ -334,13 +298,8 @@ That work should:
 5. keep Crown-Jewel integration explicitly out of scope until key-management requirements are approved.
 
 ## My Contribution
-{: .toc-ignore }
 
-I defined the Member Portal architecture, trust boundaries, authorization model, protected-document contract, browser plaintext constraints, mutation controls, validation criteria, and acceptance decisions.
-
-I reviewed implementation changes, exercised runtime and failure behavior, challenged unsafe assumptions, and directed corrections where the implementation did not preserve the intended boundary model.
-
-AI coding agents implemented bounded changes across the React portal, FastAPI relay and backend, PostgreSQL persistence, tests, smoke harness, and supporting documentation. I retained responsibility for architecture, requirements, review, validation strategy, and final acceptance.
+I defined the trust boundaries, access rules and acceptance criteria. I reviewed the response fields and relevant source with AI assistance. Coding agents implemented most of the portal and its automated checks.
 
 ## Relationship to MockCo
 {: .toc-ignore }

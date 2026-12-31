@@ -1,17 +1,32 @@
+- id: vuln-checker
+  latest_milestone: "The v0.2 alpha includes a revision test for edits, new imports and released overrides."
+  name: Vuln Checker
+  subtitle: Exposure assessment and analyst overrides
+  route: /projects/vuln-checker/
+  status: Active
+  repository_url: ""
+  summary: >-
+    An analyst corrects a product name. The next inventory import changes it
+    again. Which value should the system use to assess exposure?
+  tags:
+    - Exposure management
+    - Data provenance
+    - FastAPI
+    - PostgreSQL
+  image: ""
+  featured: true
+
 - id: secapp
-  latest_milestone: "Production-controlled promotion and the exposure-management workflow are documented as the current architectural baseline."
+  latest_milestone: "The React panel and API share a loopback address. The page and asset checks passed."
   name: SecApp
-  subtitle: Security Operations and Exposure Management Platform
+  subtitle: Security operations across trust boundaries
   route: /projects/mockco/security-operations-platform/
   status: Active
   repository_url: ""
   summary: >-
-    SecApp is MockCo's exposure-management platform for turning endpoint,
-    software, vulnerability, and contextual evidence into explainable security
-    findings and analyst decisions. Its architecture separates externally
-    influenced staging from authoritative Production state, preserving
-    provenance and explicit trust transitions as data moves into correlation
-    and workflow.
+    In MockCo, a simulated enterprise, the receiving service decides
+    which inventory and vulnerability records to accept. Analysts can
+    trace a finding back to its source.
   tags:
     - Security operations
     - Exposure management
@@ -20,22 +35,18 @@
   image: ""
   image_alt: SecApp workflow showing reviewed vulnerability and inventory records becoming correlated security findings
   image_caption: Reviewed inputs are promoted, correlated, and converted into explainable findings.
-  featured: true
+  featured: false
 
 - id: member-portal
-  latest_milestone: "The encrypted-envelope model and intended browser-side plaintext boundary are documented; browser key handling remains deferred."
+  latest_milestone: "The browser reported success. End-to-end decryption remains unverified."
   name: Member Portal
-  subtitle: Secure Member-Facing Application and Protected Data Architecture
+  subtitle: Access to protected documents
   route: /projects/mockco/member-portal/
   status: Active
   repository_url: ""
   summary: >-
-    Member Portal is MockCo's secure member-facing application for exercising
-    identity, authorization, delegated access, account-security workflows, and
-    protected-data delivery across multiple trust zones. Its architecture
-    minimizes routine plaintext exposure by carrying protected content through
-    intermediary services and bounding decryption to explicitly authorized
-    endpoints.
+    Members authenticate again to retrieve a protected document.
+    The captured response contained ciphertext and no plaintext field.
   tags:
     - Secure architecture
     - Protected data
@@ -43,7 +54,7 @@
     - Authorization
   image: ""
   image_alt: Member Portal data flow showing protected records crossing security zones while remaining encrypted
-  image_caption: Protected records remain encrypted across intermediary trust zones.
+  image_caption: The design limits routine decryption to authorized endpoints.
   featured: false
 
 - id: logq
@@ -89,18 +100,15 @@
   featured: false
 
 - id: appsec-dvwa
-  latest_milestone: "Six remediation labs have completed the exploit, correction, rebuild, and security re-test cycle."
+  latest_milestone: "I rescanned and tested selected PHP fixes before pausing the lab in January 2026."
   name: AppSec DVWA
-  subtitle: Exploit Validation and Secure Remediation Lab
+  subtitle: Application security analyst training
   route: /projects/appsec-dvwa/
   status: Paused
   repository_url: ""
   summary: >-
-    AppSec DVWA is a hands-on application-security remediation lab for
-    practicing the full path from exploit confirmation to secure code
-    correction. Each exercise reproduces a vulnerability, traces it to the
-    implementation, changes the application, rebuilds it, and verifies that
-    the original exploit no longer succeeds.
+    I adapted DVWA with AI assistance so security practitioners could
+    trace a scanner finding to PHP code, change it and test the fix.
   tags:
     - Application security
     - Exploit validation
@@ -108,5 +116,5 @@
     - Regression testing
   image: ""
   image_alt: DVWA remediation lifecycle from exploit reproduction through source correction, rebuild, and security re-test
-  image_caption: Each lab moves from confirmed exploit to corrected code and failed re-test.
+  image_caption: The intended exercise connects a finding to a code change and a retest.
   featured: false

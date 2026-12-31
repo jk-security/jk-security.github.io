@@ -7,8 +7,8 @@ introduction: >-
   and approve releases. Coding agents write most of the software and
   automated tests.
 primary_action:
-  label: Explore Projects
-  route: /projects/
+  label: Trace an exposure decision
+  route: /projects/vuln-checker/
 secondary_action:
   label: About the Technical Residency
   route: /about/#technical-residency
@@ -16,11 +16,9 @@ technical_decisions:
   - project: Member Portal
     title: Keep routine plaintext at the authorized endpoint
     summary: >-
-      The target architecture keeps protected content encrypted across storage
-      and intermediary services, making the authorized endpoint the routine
-      plaintext boundary. The current lab validates the relay/backend no-decrypt
-      contract and bounded browser decryption, while production key custody,
-      recovery, and break-glass access remain future design work.
+      The captured document bundle contained ciphertext and no plaintext
+      field. The browser reported success. Independent verification of
+      end-to-end decryption remains open.
     route: /projects/mockco/member-portal/#key-decisions
   - project: SecApp
     title: Production-controlled promotion

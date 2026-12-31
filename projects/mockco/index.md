@@ -80,7 +80,7 @@ The project is deliberately incremental. New systems are added when they create 
 
 ## Member Portal
 
-The Member Portal explores how a public application should handle highly sensitive member data while limiting the blast radius of intermediary-system or database compromise.
+The Member Portal checks access before returning an encrypted document. The captured bundle had no `plaintext` field. The browser reported success, and independent verification of end-to-end decryption remains open.
 
 The design separates responsibilities across the trust zones:
 
@@ -204,7 +204,7 @@ Current limitations include:
 - only a subset of the intended application families has substantial implementation depth;
 - identity, recovery, observability, and analytics remain incomplete;
 - several target-state designs intentionally precede their full implementation;
-- the Member Portal's browser-side key handling remains deferred;
+- the browser uses lab keys for synthetic documents, with production key custody and recovery still open;
 - SecApp continues to evolve from ingestion and promotion foundations toward broader exposure-management workflows;
 - operational behavior is demonstrated selectively rather than through production-scale load or availability targets;
 - agentic-development observability through LogQ should not be confused with application observability for MockCo services.
@@ -220,7 +220,7 @@ The next MockCo milestones are application-specific rather than another reposito
 
 For the Member Portal, the important remaining work is to continue closing the gap between the protected-envelope architecture and complete endpoint authorization and key-handling behavior.
 
-For SecApp, the next work is to deepen the exposure-management path from accepted inputs through correlation, triage, and explainable operational findings.
+SecApp already links products, vulnerabilities and endpoints in its local panel. Scheduled promotion and live provider intake remain planned.
 
 The broader MockCo environment can then expand around those systems where a new service introduces a concrete architecture problem worth exercising.
 

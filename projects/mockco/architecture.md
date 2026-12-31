@@ -16,7 +16,7 @@ The central architecture principle is:
 
 That principle appears in two different ways:
 
-1. The Member Portal uses a DMZ presentation layer, a Production broker/backend, and Crown-Jewel protected storage for sensitive member data.
+1. The Member Portal design places the user interface in the DMZ and authorization in the Production backend. Live Crown-Jewel storage remains outside the documented test.
 2. The SecApp stages externally influenced data in the DMZ, but Production owns acceptance, normalization, correlation, and analyst-facing operational truth.
 
 The architecture does not assume that a firewall or network segment alone makes data safe. Data becomes trusted only after it has passed through an explicit validation and acceptance path.
@@ -126,8 +126,8 @@ MockCo has been rebuilt several times. The most complete implementation state an
 
 | Area | Most mature prior state | Current target direction |
 |---|---|---|
-| Member Portal | Early UI/backend concepts and prototype flows. | DMZ UI, Production broker, Crown-Jewel encrypted bundles, browser-side plaintext boundary. |
-| Security Operations | Internal security tooling concept and architecture. | Exposure management platform with DMZ staging, Production promotion, correlation, and analyst triage. |
+| Member Portal | Encrypted document response and client-reported outcome. | Verify end-to-end handling and recovery. |
+| Security Operations | Staging, promotion, correlation and a local analyst panel. | Scheduled promotion and live provider intake. |
 | Architecture Documentation | Evolved across conversations and design docs. | Public-safe architecture pages with concise diagrams and explicit limitations. |
 | Identity | Mostly conceptual / deferred. | Account-user, member-subject, session, trusted-device, and delegated-access model. |
 | Key Management | Conceptual encrypted-bundle and wrapped-DEK model. | Stronger key-management and recovery design before deeper implementation. |
@@ -164,7 +164,7 @@ Some architecture areas are intentionally deferred.
 | Area | Current reason for deferral |
 |---|---|
 | Full identity provider implementation | Identity is load-bearing and should not be casually bolted on before the account/member/subject model is stable. |
-| Full browser-side decrypt implementation | The envelope model exists, but production-quality user key handling, recovery, client storage rules, and browser threat model need more design and testing. |
+| Browser decryption and key custody | The synthetic client reports an outcome. End-to-end verification, production key custody and recovery remain open. |
 | Homomorphic analytics | Interesting research direction, but not yet part of the committed build path. |
 | Post-quantum-safe design | Worth exploring for learning and future-proofing, but not yet represented as a complete system design. |
 | GCP deployment | Planned after local architecture and service boundaries are stable enough to justify cloud translation. |
