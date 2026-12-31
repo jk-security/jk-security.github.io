@@ -306,7 +306,7 @@ I defined the trust boundaries, access rules and acceptance criteria. I reviewed
 
 Member Portal is one of the two primary application workstreams in the MockCo architecture lab.
 
-The [SecApp platform](/projects/mockco/security-operations-platform/) explores how Production establishes trusted operational state from externally influenced vulnerability and inventory data.
+The [Security Operations Platform](/projects/mockco/security-operations-platform/) explores how Production establishes trusted operational state from externally influenced vulnerability and inventory data.
 
 Member Portal explores external identity, member-scoped authority, encrypted content delivery, delegated access, and browser plaintext boundaries.
 

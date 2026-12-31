@@ -52,7 +52,7 @@ I am using these concepts as a vocabulary for reasoning about the systems in the
 Examples of the connections include:
 
 - append-only event streams and derived read models in LogQ;
-- accepted versus staged state in SecApp;
+- accepted versus staged state in the Security Operations Platform;
 - ownership and boundary transitions in the Member Portal;
 - durability, replay, recovery, and observability across the broader MockCo architecture.
 

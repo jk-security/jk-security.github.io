@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Vuln Checker
-subtitle: Exposure assessment and analyst overrides
+title: Exposure Management Platform
+subtitle: Inventory revisions and analyst overrides
 permalink: /projects/vuln-checker/
 description: >-
   How a field-level override preserves an analyst's correction while new
@@ -10,7 +10,7 @@ description: >-
 
 ## What happens when a new import contradicts an analyst?
 
-I designed Vuln Checker to assess software inventory against known vulnerabilities. Analysts need to correct product names without losing the original evidence. I kept the latest import and the analyst's decision separate for each field.
+I designed the Exposure Management Platform to assess software inventory against known vulnerabilities. Analysts need to correct product names without losing the original evidence. I kept the latest import and the analyst's decision separate for each field.
 
 | Event | Latest import | Name used for assessment |
 |---|---|---|
@@ -31,4 +31,4 @@ I set the architecture and acceptance criteria. Coding agents wrote most of the 
 
 **Lab status.** The example comes from `tests/test_revisions.py` in the v0.2 alpha (`next/v0.2`). The main branch remains at v0.1. Checks against existing lab data and host network access are pending. A separate preview used archived records. Live provider intake remains unverified.
 
-[SecApp](/projects/mockco/security-operations-platform/) covers a separate question. Which service should accept records across a trust boundary?
+The [Security Operations Platform](/projects/mockco/security-operations-platform/) shows how a receiving service decides which records to accept across a trust boundary.

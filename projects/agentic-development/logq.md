@@ -1,7 +1,7 @@
 ---
 layout: page
 title: LogQ
-subtitle: Investigative logging for coding agents
+subtitle: Investigative Telemetry for AI Agents
 status: Active
 toc: true
 permalink: /projects/agentic-development/logq/

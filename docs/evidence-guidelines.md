@@ -6,7 +6,7 @@ This document defines the standards for turning implementation work into credibl
 
 It applies to evidence published for:
 
-- SecApp;
+- Security Operations Platform;
 - Member Portal;
 - LogQ;
 - Agent Harness;
@@ -123,7 +123,7 @@ Decision evidence supports technical-judgment claims. It does not independently 
 
 ## 3. Project Evidence Requirements
 
-### 3.1 SecApp
+### 3.1 Security Operations Platform
 
 Required evidence:
 
@@ -533,7 +533,7 @@ Each evidence-collection ticket should maintain an external working register wit
 
 | Field | Description |
 |---|---|
-| Project | SecApp, Member Portal, LogQ, Agent Harness, or AppSec DVWA |
+| Project | Security Operations Platform, Member Portal, LogQ, Agent Harness, or AppSec DVWA |
 | Category | Architecture, Implementation, Validation, or Decision |
 | Proposition | What the evidence supports |
 | Source | Commit, file, test, runtime command, or design document |
@@ -594,7 +594,7 @@ An exemplar is approved only after sanitization, technical review, caption revie
 | Evidence pattern | Exemplar | Status |
 |---|---|---|
 | Architecture figure | `assets/diagrams/mockco-enterprise-overview.png` | Approved existing example |
-| UI screenshot | To be selected during SecApp or Member Portal evidence collection | Pending |
+| UI screenshot | To be selected during Security Operations Platform or Member Portal evidence collection | Pending |
 | Terminal proof | To be selected during LogQ evidence collection | Pending |
 | Code comparison | To be selected during AppSec DVWA evidence collection | Pending |
 | Validation result | To be selected during LogQ or AppSec DVWA evidence collection | Pending |

@@ -1,7 +1,7 @@
 - id: vuln-checker
   latest_milestone: "The v0.2 alpha includes a revision test for edits, new imports and released overrides."
-  name: Vuln Checker
-  subtitle: Exposure assessment and analyst overrides
+  name: Exposure Management Platform
+  subtitle: Inventory revisions and analyst overrides
   route: /projects/vuln-checker/
   status: Active
   repository_url: ""
@@ -18,8 +18,8 @@
 
 - id: secapp
   latest_milestone: "The React panel and API share a loopback address. The page and asset checks passed."
-  name: SecApp
-  subtitle: Security operations across trust boundaries
+  name: Security Operations Platform
+  subtitle: Records across trust boundaries
   route: /projects/mockco/security-operations-platform/
   status: Active
   repository_url: ""
@@ -33,7 +33,7 @@
     - Data promotion
     - Correlation
   image: ""
-  image_alt: SecApp workflow showing reviewed vulnerability and inventory records becoming correlated security findings
+  image_alt: Workflow showing reviewed vulnerability and inventory records becoming correlated security findings
   image_caption: Reviewed inputs are promoted, correlated, and converted into explainable findings.
   featured: false
 
@@ -60,7 +60,7 @@
 - id: logq
   latest_milestone: "Local collection is active. Final acceptance checks are pending."
   name: LogQ
-  subtitle: Investigative logging for coding agents
+  subtitle: Investigative Telemetry for AI Agents
   route: /projects/agentic-development/logq/
   status: Active
   repository_url: ""
@@ -79,7 +79,7 @@
 - id: agent-harness
   latest_milestone: "The V3 operating model is active with bounded work lanes, explicit Human Lead authority, and LogQ-backed observability."
   name: Agent Harness
-  subtitle: Multi-Agent Development Governance and Observability
+  subtitle: Delegated Authority and Execution
   route: /projects/agentic-development/agent-harness/
   status: Active
   repository_url: ""

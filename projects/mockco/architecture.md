@@ -1,6 +1,6 @@
 ---
 layout: page
-title: MockCo Architecture
+title: Simulated Enterprise Architecture
 permalink: /projects/mockco/architecture/
 ---
 
@@ -17,7 +17,7 @@ The central architecture principle is:
 That principle appears in two different ways:
 
 1. The Member Portal design places the user interface in the DMZ and authorization in the Production backend. Live Crown-Jewel storage remains outside the documented test.
-2. The SecApp stages externally influenced data in the DMZ, but Production owns acceptance, normalization, correlation, and analyst-facing operational truth.
+2. The Security Operations Platform stages externally influenced data in the DMZ, but Production owns acceptance, normalization, correlation, and analyst-facing operational truth.
 
 The architecture does not assume that a firewall or network segment alone makes data safe. Data becomes trusted only after it has passed through an explicit validation and acceptance path.
 

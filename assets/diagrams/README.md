@@ -200,7 +200,7 @@ Examples:
 
 - What are the major MockCo trust zones?
 - How does member traffic reach Production services?
-- How does SecApp collect and correlate inventory and vulnerability data?
+- How does the Security Operations Platform collect and correlate inventory and vulnerability data?
 - How does a LogQ event move from agent emission to a completed segment?
 - Which components exist in the current state versus the target state?
 

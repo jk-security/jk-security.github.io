@@ -20,7 +20,7 @@ technical_decisions:
       field. The browser reported success. Independent verification of
       end-to-end decryption remains open.
     route: /projects/mockco/member-portal/#key-decisions
-  - project: SecApp
+  - project: Security Operations Platform
     title: Production-controlled promotion
     summary: >-
       Lower-trust vulnerability and inventory records are staged in the DMZ.

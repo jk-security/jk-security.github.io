@@ -1,13 +1,13 @@
 ---
 layout: page
-title: SecApp
-subtitle: Security Operations and Exposure Management Platform
+title: Security Operations Platform
+subtitle: Records across trust boundaries
 status: Work in progress
 toc: true
 permalink: /projects/mockco/security-operations-platform/
 ---
 
-I designed SecApp so the receiving service controls which inventory and vulnerability records enter MockCo's simulated Production zone. The service retrieves staged records, checks them and keeps their origin with each accepted record.
+I designed the Security Operations Platform so the receiving service controls which inventory and vulnerability records enter MockCo's simulated Production zone. The service retrieves staged records, checks them and keeps their origin with each accepted record.
 
 Analysts can [trace a finding](#relationship-traversal) from a software product to an affected endpoint. Matching uses a limited set of rules. Contextual risk scoring is planned.
 
@@ -19,7 +19,7 @@ Analysts can [trace a finding](#relationship-traversal) from a software product 
     href="/assets/images/secapp/secapp-architecture-production-controlled-promotion.png"
     target="_blank"
     rel="noopener"
-    aria-label="Open the SecApp production-controlled promotion architecture diagram at full resolution"
+    aria-label="Open the production-controlled promotion architecture diagram at full resolution"
   >
     <img
       src="/assets/images/secapp/secapp-architecture-production-controlled-promotion.png"
@@ -27,7 +27,7 @@ Analysts can [trace a finding](#relationship-traversal) from a software product 
     >
   </a>
   <figcaption>
-    SecApp stages endpoint inventory and vulnerability intelligence in the DMZ, while Production claims, revalidates, and accepts records before persistence and correlation. Dashed components identify planned capabilities. Select the diagram to open the full-resolution image.
+    The platform stages endpoint inventory and vulnerability intelligence in the DMZ, while Production claims, revalidates, and accepts records before persistence and correlation. Dashed components identify planned capabilities. Select the diagram to open the full-resolution image.
   </figcaption>
 </figure>
 
@@ -78,7 +78,7 @@ It is sufficient to exercise:
 
 It is not yet a comprehensive software-normalization, package-intelligence, or exposure-scoring framework.
 
-A formal review of the correlation model is planned after SecApp contains a broader and more representative dataset. That review will assess how the system should handle version semantics, ambiguous mappings, contextual evidence, analyst adjudication, and the division of responsibility between deterministic rules and AI-assisted reasoning.
+A formal review of the correlation model is planned after the platform contains a broader and more representative dataset. That review will assess how the system should handle version semantics, ambiguous mappings, contextual evidence, analyst adjudication, and the division of responsibility between deterministic rules and AI-assisted reasoning.
 
 ### Durable analyst workflow
 
@@ -103,7 +103,7 @@ The implementation distinguishes invalid input, duplicate delivery, unavailable 
 
 ## Current Implementation
 
-SecApp is an active local systems lab, not a production deployment.
+The platform runs in a local lab.
 
 | Capability | State |
 |---|---|
@@ -120,7 +120,7 @@ SecApp is an active local systems lab, not a production deployment.
 | Enterprise identity and authorization | Planned |
 | Scheduled promotion and retention | Planned |
 
-The implemented correlation path is intentionally narrow: accepted endpoint software observations are evaluated against accepted vulnerability applicability to produce explainable findings. SecApp does not yet implement a mature exposure-scoring model.
+The implemented correlation path is intentionally narrow: accepted endpoint software observations are evaluated against accepted vulnerability applicability to produce explainable findings. The platform does not yet implement a mature exposure-scoring model.
 
 The next correlation design phase will determine which asset, application, environmental, and threat-context signals materially change prioritization; how those signals can be collected reliably; and how freshness, ambiguity, and evidence quality should affect confidence.
 ## Evidence
@@ -150,11 +150,11 @@ The Security Operations Panel exposes the current accepted-state relationship mo
     href="/assets/images/secapp/secapp-product-detail-nginx.png"
     target="_blank"
     rel="noopener"
-    aria-label="Open the SecApp nginx product-detail screenshot at full resolution"
+    aria-label="Open the nginx product-detail screenshot at full resolution"
   >
     <img
       src="/assets/images/secapp/secapp-product-detail-nginx.png"
-      alt="SecApp Product Detail view for nginx, showing its normalized product identity, CPE mapping, related endpoint observation, provenance, and related vulnerability."
+      alt="Product Detail view for nginx, showing its normalized product identity, CPE mapping, related endpoint observation, provenance, and related vulnerability."
     >
   </a>
   <figcaption>
@@ -168,11 +168,11 @@ The Security Operations Panel exposes the current accepted-state relationship mo
     href="/assets/images/secapp/secapp-vulnerability-detail-cve-2025-99881.png"
     target="_blank"
     rel="noopener"
-    aria-label="Open the SecApp vulnerability-detail screenshot at full resolution"
+    aria-label="Open the vulnerability-detail screenshot at full resolution"
   >
     <img
       src="/assets/images/secapp/secapp-vulnerability-detail-cve-2025-99881.png"
-      alt="SecApp Vulnerability Detail view for CVE-2025-99881, showing affected products, applicability rules, provenance, and a related finding."
+      alt="Vulnerability Detail view for CVE-2025-99881, showing affected products, applicability rules, provenance, and a related finding."
     >
   </a>
   <figcaption>
@@ -186,11 +186,11 @@ The Security Operations Panel exposes the current accepted-state relationship mo
     href="/assets/images/secapp/secapp-endpoint-detail-atl-api-frontend-02.png"
     target="_blank"
     rel="noopener"
-    aria-label="Open the SecApp endpoint-detail screenshot at full resolution"
+    aria-label="Open the endpoint-detail screenshot at full resolution"
   >
     <img
       src="/assets/images/secapp/secapp-endpoint-detail-atl-api-frontend-02.png"
-      alt="SecApp Endpoint Detail view for atl-api-frontend-02, showing inventory freshness, accepted software observations, source traceability, and a related vulnerability finding."
+      alt="Endpoint Detail view for atl-api-frontend-02, showing inventory freshness, accepted software observations, source traceability, and a related vulnerability finding."
     >
   </a>
   <figcaption>
@@ -204,7 +204,7 @@ The browser performs this traversal entirely through the same-origin Production 
 
 ### Runtime boundary validation
 
-The runtime capture below shows the repository revision, the live SecApp readiness response, and the active Compose service exposure from the VM.
+The runtime capture below shows the repository revision, the live API readiness response, and the active Compose service exposure from the VM.
 
 <figure class="secapp-evidence-step">
   <div class="secapp-evidence-step__label">Observed runtime state</div>
@@ -212,15 +212,15 @@ The runtime capture below shows the repository revision, the live SecApp readine
     href="/assets/images/secapp/secapp-runtime-boundary-summary.png"
     target="_blank"
     rel="noopener"
-    aria-label="Open the SecApp runtime-boundary terminal capture at full resolution"
+    aria-label="Open the runtime-boundary terminal capture at full resolution"
   >
     <img
       src="/assets/images/secapp/secapp-runtime-boundary-summary.png"
-      alt="Terminal capture showing the SecApp repository revision, healthy Production API readiness, PostgreSQL-backed accepted-state stores, schema compatibility, and Compose port exposure."
+      alt="Terminal capture showing the application revision, healthy Production API readiness, PostgreSQL-backed accepted-state stores, schema compatibility, and Compose port exposure."
     >
   </a>
   <figcaption>
-    The Production API reports PostgreSQL-backed inventory, vulnerability, provenance, finding, and triage stores as available. Compose publishes only the SecApp API on <code>127.0.0.1:8080</code>; DMZ services and both PostgreSQL services remain container-internal.
+    The Production API reports PostgreSQL-backed inventory, vulnerability, provenance, finding, and triage stores as available. Compose publishes only the API on <code>127.0.0.1:8080</code>; DMZ services and both PostgreSQL services remain container-internal.
   </figcaption>
 </figure>
 
@@ -289,7 +289,7 @@ These constraints keep the system inspectable while the trust model, persistence
 
 ### Live vulnerability intelligence
 
-An earlier SecApp version integrated with `cvefeed.io`, which remains the preferred candidate for future live CVE ingestion.
+An earlier version of the platform integrated with `cvefeed.io`, which remains the preferred candidate for future live CVE ingestion.
 
 MockCo v3 currently uses synthetic data so that promotion, provenance, persistence, and failure behavior can be developed independently of external-provider availability and data quality.
 
@@ -340,10 +340,10 @@ I specified which service could initiate transfers, how retries should behave an
 ## Relationship to MockCo
 {: .toc-ignore }
 
-SecApp is one of the two primary application workstreams in the MockCo architecture lab.
+The Security Operations Platform is one of the two primary application workstreams in the MockCo architecture lab.
 
 The [Member Portal](/projects/mockco/member-portal/) explores protected customer-facing workflows and Crown-Jewel data boundaries.
 
-SecApp explores how an internal security platform establishes trust in externally influenced data, derives explainable exposure state, and preserves analyst decisions as durable operational evidence.
+The platform checks incoming data and preserves the evidence behind each analyst decision.
 
 Both applications are developed through the [Agent Harness](/projects/agentic-development/agent-harness/), with architecture, requirements, security decisions, validation expectations, review, and final acceptance remaining Human Lead responsibilities.

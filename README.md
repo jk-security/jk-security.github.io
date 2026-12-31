@@ -26,11 +26,11 @@ The portfolio is intentionally iterative. Projects may remain active for extende
 
 ## Primary Workstreams
 
-### Vuln Checker
+### Exposure Management Platform
 
-[Vuln Checker](https://jk-security.github.io/projects/vuln-checker/) keeps analyst corrections separate from incoming inventory data. The case study traces one correction through a new import and release of the override.
+The [case study](https://jk-security.github.io/projects/vuln-checker/) traces an analyst’s correction through a new inventory import and the release of the override.
 
-### MockCo Architecture Lab
+### Simulated Enterprise Environment
 
 [MockCo](https://jk-security.github.io/projects/mockco/) is a synthetic health-insurance enterprise used to explore secure architecture and software delivery across realistic application and trust boundaries.
 
@@ -38,7 +38,7 @@ The environment includes Internet, DMZ, Production, and Crown-Jewel zones, toget
 
 Current application workstreams include:
 
-- [SecApp](https://jk-security.github.io/projects/mockco/security-operations-platform/) — an exposure-management platform that stages externally influenced inventory and vulnerability data, establishes accepted Production state, preserves provenance, derives findings, and supports analyst workflow.
+- [Security Operations Platform](https://jk-security.github.io/projects/mockco/security-operations-platform/) — validates incoming inventory and vulnerability records before accepting them.
 - [Member Portal](https://jk-security.github.io/projects/mockco/member-portal/) — checks member access before returning an encrypted document. The browser reports the outcome. End-to-end decryption remains unverified.
 
 MockCo is a local systems lab. Its architecture, identities, workloads, data, and evidence are synthetic or intentionally generalized.
@@ -133,7 +133,7 @@ The portfolio landing page. It introduces the current technical focus and links 
 
 ### `projects/`
 
-Public project pages and case studies for Vuln Checker, MockCo, SecApp, Member Portal, the Agent Harness, LogQ, and AppSec DVWA.
+Public project pages and case studies for Exposure Management Platform, MockCo, Security Operations Platform, Member Portal, the Agent Harness, LogQ, and AppSec DVWA.
 
 ### `assets/`
 

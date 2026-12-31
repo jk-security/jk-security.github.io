@@ -37,18 +37,18 @@ Since May 2026, I have used an independent lab with synthetic data to explore se
 
 ## Current Work
 
-### Vuln Checker
+### Exposure Management Platform
 
-[Vuln Checker](/projects/vuln-checker/) shows how an analyst can correct a product name without losing later inventory updates.
+The [case study](/projects/vuln-checker/) follows an analyst’s correction through a second inventory import.
 
-### MockCo
+### Simulated Enterprise Environment
 
 [MockCo](/projects/mockco/) is a synthetic health-insurance enterprise used as a systems lab for secure application architecture, trust-boundary design, security operations, and protected-data engineering.
 
 The current portfolio work concentrates on two systems:
 
 - the **Member Portal**, which explores protected-data handling across Internet, DMZ, Production, and Crown-Jewel boundaries;
-- **SecApp**, which explores how vulnerability intelligence and endpoint observations become trusted, explainable exposure-management state.
+- the [Security Operations Platform](/projects/mockco/security-operations-platform/), which checks inventory and vulnerability records before accepting them.
 
 The wider environment provides a place to work through trust boundaries, service responsibilities, encryption, recovery, data promotion, observability, and failure behavior.
 

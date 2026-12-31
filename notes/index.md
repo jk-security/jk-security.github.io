@@ -78,7 +78,7 @@ The public site is a curated record of technical judgment, not an append-only du
 ## Related Pages
 
 - [Projects](/projects/)
-- [MockCo](/projects/mockco/)
+- [Simulated Enterprise Environment](/projects/mockco/)
 - [Agent Harness](/projects/agentic-development/agent-harness/)
 - [LogQ](/projects/agentic-development/logq/)
 - [Reading](/reading/)

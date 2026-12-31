@@ -44,8 +44,8 @@ Example:
 ```yaml
 ---
 layout: page
-title: SecApp
-subtitle: Security Operations and Exposure Management Platform
+title: Security Operations Platform
+subtitle: Records across trust boundaries
 status: Work in progress
 toc: true
 permalink: /projects/mockco/security-operations-platform/
@@ -138,13 +138,13 @@ At and below the breakpoint:
 
 Page-specific diagrams or layouts should not be implemented in the reusable TOC styles. Use a page-specific class when a particular figure needs different sizing or positioning.
 
-For example, SecApp uses:
+For example, the Security Operations Platform uses this class.
 
 ```html
 architecture-figure--secapp
 ```
 
-That class is specific to the SecApp architecture figure and is not part of the general TOC interface.
+That class is specific to the Security Operations Platform architecture figure and is not part of the general TOC interface.
 
 ## Validation
 

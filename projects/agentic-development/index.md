@@ -61,7 +61,7 @@ The longer-term objective is to use observed agent behavior to reduce unnecessar
 
 MockCo is the primary systems lab in which much of this operating model is exercised.
 
-The Member Portal and SecApp create architecture and implementation work that crosses trust boundaries, persistence models, authorization decisions, sensitive-data handling, and distributed-system failure modes.
+The Member Portal and the Security Operations Platform let me test how agents handle changes across trust boundaries.
 
 That makes MockCo a useful environment for testing whether coding agents can take on increasingly substantial implementation work without the Human Lead losing architectural visibility or control.
 

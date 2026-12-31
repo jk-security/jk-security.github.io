@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Agent Harness
-subtitle: Multi-Agent Development Governance and Observability
+subtitle: Delegated Authority and Execution
 status: Work in progress
 toc: true
 permalink: /projects/agentic-development/agent-harness/
@@ -725,4 +725,4 @@ The goal is to use agents while making the judgment visible.
 ## Related Pages
 
 - [LogQ](/projects/agentic-development/logq/)
-- [MockCo](/projects/mockco/)
+- [Simulated Enterprise Environment](/projects/mockco/)

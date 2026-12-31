@@ -1,7 +1,7 @@
 ---
 layout: page
-title: MockCo
-subtitle: Synthetic Enterprise Architecture and Security Engineering Lab
+title: Simulated Enterprise Environment
+subtitle: MockCo, a fictional health insurer
 status: Active
 toc: true
 permalink: /projects/mockco/
@@ -44,11 +44,11 @@ MockCo is organized around explicit trust zones rather than a flat application n
   >
     <img
       src="/assets/diagrams/mockco-enterprise-overview.png"
-      alt="MockCo enterprise architecture showing the Member Portal and SecApp across Internet, DMZ, Production, and Crown-Jewel trust zones."
+      alt="MockCo enterprise architecture showing the Member Portal and the Security Operations Platform across Internet, DMZ, Production, and Crown-Jewel trust zones."
     >
   </a>
   <figcaption>
-    MockCo enterprise architecture showing the Member Portal and SecApp across Internet, DMZ, Production, and Crown-Jewel trust zones. Select the diagram to open the full-resolution image.
+    MockCo enterprise architecture showing the Member Portal and the Security Operations Platform across Internet, DMZ, Production, and Crown-Jewel trust zones. Select the diagram to open the full-resolution image.
   </figcaption>
 </figure>
 
@@ -63,7 +63,7 @@ Internet
 
 Each boundary changes the assumptions a service may make about callers, data, and downstream authority.
 
-The architecture is documented in more detail in the [MockCo architecture overview](/projects/mockco/architecture/).
+The architecture is documented in more detail in the [architecture overview](/projects/mockco/architecture/).
 
 ## Current Systems
 
@@ -72,7 +72,7 @@ The public portfolio currently concentrates on the two most developed MockCo app
 | System | Current focus | Case study |
 |---|---|---|
 | Member Portal | Protected member-data handling across Internet, DMZ, Production, and Crown-Jewel boundaries | [Member Portal](/projects/mockco/member-portal/) |
-| SecApp | Promotion, normalization, correlation, and triage of vulnerability and endpoint data | [SecApp](/projects/mockco/security-operations-platform/) |
+| Security Operations Platform | Promotion, normalization, correlation, and triage of vulnerability and endpoint data | [View case](/projects/mockco/security-operations-platform/) |
 
 Additional service families remain planned or partially implemented, including identity and access, key management and recovery, simulated endpoints, service observability, and analytics.
 
@@ -105,9 +105,9 @@ This creates deliberate tradeoffs. Endpoint compromise becomes more consequentia
 
 Those costs are part of the design exercise. The objective is to understand what follows when breach-impact reduction and data minimization are treated as primary constraints.
 
-## SecApp
+## Security Operations Platform
 
-SecApp explores a different systems problem: converting noisy or externally sourced security information into trusted, explainable operational state.
+The Security Operations Platform checks incoming inventory and vulnerability records before analysts use them.
 
 Representative inputs include:
 
@@ -120,7 +120,7 @@ asset context
 
 The important boundary is not simply ingestion. External or endpoint-originated data should not automatically become authoritative Production state.
 
-The SecApp work therefore emphasizes:
+The design emphasizes:
 
 - staging versus accepted state;
 - normalization;
@@ -205,7 +205,7 @@ Current limitations include:
 - identity, recovery, observability, and analytics remain incomplete;
 - several target-state designs intentionally precede their full implementation;
 - the browser uses lab keys for synthetic documents, with production key custody and recovery still open;
-- SecApp continues to evolve from ingestion and promotion foundations toward broader exposure-management workflows;
+- the Security Operations Platform continues to evolve from ingestion and promotion foundations toward broader exposure-management workflows;
 - operational behavior is demonstrated selectively rather than through production-scale load or availability targets;
 - agentic-development observability through LogQ should not be confused with application observability for MockCo services.
 
@@ -220,7 +220,7 @@ The next MockCo milestones are application-specific rather than another reposito
 
 For the Member Portal, the important remaining work is to continue closing the gap between the protected-envelope architecture and complete endpoint authorization and key-handling behavior.
 
-SecApp already links products, vulnerabilities and endpoints in its local panel. Scheduled promotion and live provider intake remain planned.
+The platform links products, vulnerabilities and endpoints in its local panel. Scheduled promotion and live provider intake remain planned.
 
 The broader MockCo environment can then expand around those systems where a new service introduces a concrete architecture problem worth exercising.
 
@@ -236,8 +236,8 @@ The project is therefore both a systems-engineering exercise and a practical tes
 ## Related Pages
 {: .toc-ignore }
 
-- [MockCo Architecture](/projects/mockco/architecture/)
+- [Simulated Enterprise Architecture](/projects/mockco/architecture/)
 - [Member Portal](/projects/mockco/member-portal/)
-- [SecApp](/projects/mockco/security-operations-platform/)
+- [Security Operations Platform](/projects/mockco/security-operations-platform/)
 - [Agent Harness](/projects/agentic-development/agent-harness/)
 - [LogQ](/projects/agentic-development/logq/)
