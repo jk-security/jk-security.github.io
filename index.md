@@ -24,7 +24,7 @@ technical_decisions:
       NetMap stores each device’s observations separately from the graph.
       I can revise the mapping rules and rebuild the graph without
       collecting new data.
-    route: /projects/vuln-checker/#how-netmap-builds-the-network-map
+    route: /projects/vuln-checker/#netmap
   - project: LogQ
     title: Keep agents running while the collector writes to disk
     summary: >-

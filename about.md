@@ -39,7 +39,7 @@ Since May 2026, I have used an independent lab with synthetic data to explore se
 
 ### Exposure Management Platform
 
-The [case study](/projects/vuln-checker/) follows an analyst’s correction through a second inventory import.
+The [case study](/projects/vuln-checker/) covers network mapping, software matching and the problem of keeping exposure data current.
 
 ### Simulated Enterprise Environment
 

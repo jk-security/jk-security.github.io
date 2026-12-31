@@ -1,42 +1,55 @@
 ---
 layout: page
 title: Exposure Management Platform
-subtitle: CVE matching and network mapping
+subtitle: NetMap and Software Matching
+status: Active
+toc: true
 permalink: /projects/vuln-checker/
 description: >-
-  Two modules in development match software to known vulnerabilities and
-  map network relationships from endpoint observations.
+  Mapping network interfaces and matching installed software to known
+  vulnerabilities when devices report at different times.
 ---
 
-I’m developing two modules to answer two questions. Which assets run software affected by a known vulnerability? Where do those assets sit on the network?
+I’m building two modules to help analysts assess exposure.
 
-The design builds on my [Security Operations Platform](/projects/mockco/security-operations-platform/) work in MockCo, where analysts could trace a vulnerability finding back to the source inventory.
+- **NetMap** uses device reports to build a network map.
+- **Software Matching** checks installed products and versions against known vulnerabilities.
 
-## How NetMap builds the network map
+The harder question is how long to trust an assessment when devices report at different times.
 
-Windows and Linux agents report interfaces, IP addresses, routes and nearby devices. NetMap combines those observations into a graph in Neo4j. I keep the original snapshots so I can revise the rules for connecting devices and rebuild the map without collecting the data again.
+{% include page-toc.html %}
 
-The lab pipeline has loaded a simulated network into Neo4j. It runs in discrete steps.
+## NetMap
 
-## How CVE matching uses inventory
+A PowerShell script for Windows and a Python script for Linux collect local interface details, IP addresses, routes and neighbor tables. I plan to package these scripts as endpoint agents.
 
-The matcher compares software inventory with the affected products and versions listed in CVE records. A product name can change between imports, so I kept the source record separate from an analyst’s correction.
+NetMap links reporting devices to their interfaces and infers network prefixes from their addresses. I keep the original snapshots in an append-only event log so I can revise the mapping rules and rebuild the Neo4j graph.
 
-| Event | Latest import | Name used for assessment |
-|---|---|---|
-| Initial import | Google Chrome | Google Chrome |
-| Analyst edits the name | Google Chrome | Chrome |
-| Next import | Chrome Browser | Chrome |
-| Analyst releases the override | Chrome Browser | **Chrome Browser** |
+{% include evidence-figure.html
+   src="/assets/images/netmap/one-asset.png"
+   link="/assets/images/netmap/one-asset.png"
+   alt="Neo4j graph of a simulated server with eth0 on 10.0.0.0/20 and br-syn1 on 10.0.48.0/20"
+   caption="One simulated server has interfaces on two networks. The graph alone can’t tell us whether the server forwards traffic between them."
+%}
 
-The test checks both values after the second import. The analyst still sees “Chrome.” Releasing the override restores “Chrome Browser” without another import.
+### Testing with synthetic networks
 
-## Why I deferred Kubernetes packaging
+The simulator generates repeatable snapshots for 10 to 1,000 devices, including workstations, servers and network appliances. I can vary the topology, change addresses and simulate missed reports. The same pipeline processes simulated and collected snapshots.
 
-I wanted to test each service independently before debugging deployment issues. For v0.2, I moved the lab to five native Python services built with FastAPI.
+A lab run with **36 simulated devices** produced 46 interfaces and four network prefixes. Replaying the inputs added no duplicate observations or relationships.
 
-Software Inventory and CVE Inventory retain the source records. Matcher compares them. Decision Engine records recommendations and approvals. Each of these four services owns a database in one PostgreSQL cluster. The Web UI calls their APIs without database credentials.
+## Software Matching
 
-I set the architecture and acceptance criteria. Coding agents wrote most of the code and automated tests.
+The matcher checks vendor, product and version against the criteria in a CVE record. A similar product name alone can’t establish that an installation is affected.
 
-**Lab status.** The example comes from `tests/test_revisions.py` in the v0.2 alpha (`next/v0.2`). The main branch remains at v0.1. Checks against existing lab data and host network access are pending. A separate preview used archived records. Live provider intake remains unverified.
+One synthetic advisory covers versions from 1.0 up to, but excluding, 2.0. The matcher flags version 1.5 as affected and 2.0 as unaffected. When the installed version is missing, the result stays **unresolved**.
+
+## Data freshness
+
+A device stops reporting. Did it leave the network, or did collection fail?
+
+NetMap records when each network attachment was last observed. A late report can’t overwrite newer properties. The graph still retains old attachments. I’m working out when to retire them.
+
+Software Matching tracks which inventory, CVE records and analyst decisions each assessment used. If those inputs change, it marks the result out of date until an analyst runs a new assessment.
+
+I set the architecture and acceptance criteria. Coding agents write most of the software and automated tests.

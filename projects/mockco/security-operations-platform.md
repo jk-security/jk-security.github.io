@@ -7,7 +7,7 @@ toc: true
 permalink: /projects/mockco/security-operations-platform/
 ---
 
-**Paused.** Work on vulnerability matching and asset relationships continues in the [Exposure Management Platform](/projects/vuln-checker/).
+**Paused.** Work on software matching and asset relationships continues in the [Exposure Management Platform](/projects/vuln-checker/).
 
 I designed the Security Operations Platform so the receiving service controls which inventory and vulnerability records enter MockCo's simulated Production zone. The service retrieves staged records, checks them and keeps their origin with each accepted record.
 

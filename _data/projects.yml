@@ -1,14 +1,15 @@
 - id: vuln-checker
-  latest_milestone: "NetMap loaded a simulated network into Neo4j. Both modules are in development."
+  latest_milestone: "Replaying 36 synthetic snapshots added no duplicate observations or graph updates."
   name: Exposure Management Platform
-  subtitle: CVE matching and network mapping
+  subtitle: NetMap and Software Matching
   route: /projects/vuln-checker/
   status: Active
   repository_url: ""
   summary: >-
-    I’m developing two modules. One matches installed software to known
-    vulnerabilities (CVEs). NetMap builds a network graph from the IP
-    addresses, interfaces and neighbors that endpoint agents report.
+    NetMap builds a network map from Windows and Linux interface data.
+    Software Matching checks installed products and versions against known
+    vulnerabilities. I’m exploring how long those findings stay reliable
+    when devices report at different times.
   tags:
     - Vulnerability management
     - Network topology
