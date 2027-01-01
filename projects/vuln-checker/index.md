@@ -23,6 +23,21 @@ The harder question is how long to trust an assessment when devices report at di
 
 A PowerShell script for Windows and a Python script for Linux collect local interface details, IP addresses, routes and neighbor tables. I plan to package these scripts as endpoint agents.
 
+### Testing with synthetic networks
+
+The simulator generates repeatable snapshots for 10 to 1,000 devices, including workstations, servers and network appliances. I can vary the topology, change addresses and simulate missed reports. The same pipeline processes simulated and collected snapshots.
+
+A lab run with **36 simulated devices** produced 46 interfaces and four network prefixes. Replaying the inputs added no duplicate observations or relationships.
+
+{% include evidence-figure.html
+   src="/assets/images/netmap/overview.png"
+   link="/assets/images/netmap/overview.png"
+   alt="Neo4j graph showing 36 simulated devices linked through 46 interfaces to four inferred network prefixes"
+   caption="Blue nodes represent devices, teal nodes represent interfaces and red nodes represent network prefixes."
+%}
+
+### How the graph represents one device
+
 NetMap links reporting devices to their interfaces and infers network prefixes from their addresses. I keep the original snapshots in an append-only event log so I can revise the mapping rules and rebuild the Neo4j graph.
 
 {% include evidence-figure.html
@@ -31,12 +46,6 @@ NetMap links reporting devices to their interfaces and infers network prefixes f
    alt="Neo4j graph of a simulated server with eth0 on 10.0.0.0/20 and br-syn1 on 10.0.48.0/20"
    caption="One simulated server has interfaces on two networks. The graph alone can’t tell us whether the server forwards traffic between them."
 %}
-
-### Testing with synthetic networks
-
-The simulator generates repeatable snapshots for 10 to 1,000 devices, including workstations, servers and network appliances. I can vary the topology, change addresses and simulate missed reports. The same pipeline processes simulated and collected snapshots.
-
-A lab run with **36 simulated devices** produced 46 interfaces and four network prefixes. Replaying the inputs added no duplicate observations or relationships.
 
 ## Software Matching
 
